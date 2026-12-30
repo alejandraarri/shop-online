@@ -4,6 +4,7 @@ import ShoppingCart from "./ShoppingCart";
 import Inventory from "./Inventory";
 import styled from "styled-components";
 import style from "../style";
+import db from "../db.json";
 
 class Store extends React.Component {
   state = {
@@ -32,20 +33,9 @@ class Store extends React.Component {
     }
   };
 
-  getShopName() {
-    return localStorage.getItem("shoponline.name");
-  }
-
-  componentWillMount() {
-    const that = this;
-    that.saveShopName(that.props.name);
-    const collectionUrl = `http://${window.location.hostname}:3001/${that.getShopName()}`;
-    fetch(collectionUrl)
-      .then((response) => response.json())
-      .then((myJson) => {
-        console.log("Collection successfully loaded");
-        that.setState({ collection: myJson, hasData: true });
-      });
+  componentDidMount() {
+    this.saveShopName(this.props.name);
+    this.setState({ collection: db[this.props.name], hasData: true });
   }
 
   render() {

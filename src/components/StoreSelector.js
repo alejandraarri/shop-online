@@ -18,7 +18,7 @@ class StoreSelector extends React.Component {
           <Heading>Shop Online. Anywhere. Anytime.</Heading>
           <Form onSubmit={this.goToStore}>
             <Label>Select the Store</Label>
-            <Select innerRef={this.mySelect} required>
+            <Select ref={this.mySelect} required>
               <option value="">Select...</option>
               <option value="shoppers">Shoppers</option>
               <option value="valentina">Valentina</option>

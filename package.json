@@ -4,18 +4,16 @@
   "devDependencies": {
     "babel-eslint": "^10.1.0",
     "concat": "^1.0.3",
-    "concurrently": "^6.1.0",
     "eslint": "^7.26.0",
     "eslint-config-airbnb": "^18.2.1",
     "eslint-plugin-import": "^2.22.1",
     "eslint-plugin-jsx-a11y": "^6.4.1",
     "eslint-plugin-react": "^7.23.2",
-    "node-sass": "^6.0.0",
-    "react-scripts": "^4.0.3"
+    "react-scripts": "^4.0.3",
+    "sass": "^1.63.4"
   },
   "dependencies": {
     "eslint-plugin-airbnb": "0.0.1-security",
-    "json-server": "^0.16.3",
     "prop-types": "^15.7.2",
     "react": "^17.0.2",
     "react-dom": "^17.0.2",
@@ -23,13 +21,11 @@
     "styled-components": "^5.3.0"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "compile:sass": "node-sass src/sass/main.scss src/style.css",
-    "watch:sass": "node-sass src/sass/main.scss src/style.css -w -r",
-    "json-server": "node ./node_modules/json-server/lib/cli/bin.js --watch src/db.json -p 3001 -H 0.0.0.0",
-    "lint": "eslint src/**/*.js src/**/*.jsx",
-    "shop-online": "concurrently \"npm run start\" \"npm run json-server\""
+    "start": "npm run compile:sass && NODE_OPTIONS=--openssl-legacy-provider react-scripts start",
+    "build": "npm run compile:sass && NODE_OPTIONS=--openssl-legacy-provider react-scripts build",
+    "compile:sass": "sass --no-source-map src/sass/main.scss src/style.css",
+    "watch:sass": "sass --no-source-map --watch src/sass/main.scss src/style.css",
+    "lint": "eslint src/**/*.js src/**/*.jsx"
   },
   "browserslist": [
     ">0.2%",
